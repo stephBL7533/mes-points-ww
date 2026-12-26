@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Mes Points WW",
+  "short_name": "Points WW",
+  "description": "Calculateur personnel de Points selon le poids réel de ta portion.",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f8",
+  "theme_color": "#6f5a8e",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
