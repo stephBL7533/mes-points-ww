@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6f5a8e">
+<title>Mes Points WW</title>
+<style>
+:root{color-scheme:light;--purple:#6f5a8e;--pale:#f2edf7;--ink:#282431;--muted:#6d6875}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f8;color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:480px;margin:0 auto;padding:24px 18px 36px}
+header{text-align:center;margin:10px 0 24px}
+.logo{width:62px;height:62px;margin:auto;border-radius:20px;background:var(--purple);color:white;display:grid;place-items:center;font-size:28px;box-shadow:0 6px 18px #6f5a8e33}
+h1{font-size:25px;margin:13px 0 5px}
+.sub{color:var(--muted);font-size:14px}
+.panel{background:white;border-radius:20px;padding:20px;box-shadow:0 5px 22px #3322440d}
+label{display:block;font-weight:650;margin:15px 0 7px}
+label:first-child{margin-top:0}
+input{width:100%;font:inherit;font-size:18px;padding:14px 13px;border:1.5px solid #ded9e4;border-radius:12px;background:white;color:var(--ink)}
+input:focus{outline:3px solid #6f5a8e22;border-color:var(--purple)}
+.hint{font-size:12px;color:var(--muted);margin:6px 2px 0}
+.result{margin-top:20px;background:var(--pale);border-radius:16px;padding:18px;text-align:center}
+.result .caption{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.value{font-size:34px;font-weight:800;color:var(--purple);margin:5px 0}
+.formula{font-size:13px;color:var(--muted)}
+button{width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;margin-top:16px;cursor:pointer}
+.reset{background:#eeeaf1;color:#40384a}
+.note{font-size:13px;line-height:1.5;color:var(--muted);margin:17px 3px 0}
+.error{color:#a52c3b;font-size:13px;margin-top:10px;display:none}
+footer{text-align:center;font-size:11px;color:#8a8490;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">⚖</div>
+<h1>Mes Points WW</h1>
+<div class="sub">Calculer les Points selon le poids réel de ta portion</div>
+</header>
+<section class="panel">
+<label for="points">1. Points de toute la recette</label>
+<input id="points" type="number" min="0" step="0.1" inputmode="decimal" value="36">
+<div class="hint">Indique le total des Points de tous les ingrédients.</div>
+
+<label for="total">2. Poids total du plat cuit (en grammes)</label>
+<input id="total" type="number" min="1" step="1" inputmode="numeric" value="1200">
+
+<label for="portion">3. Poids de ta portion (en grammes)</label>
+<input id="portion" type="number" min="1" step="1" inputmode="numeric" value="350">
+
+<div class="error" id="error" role="alert">Vérifie les valeurs : le poids total doit être positif et ta portion ne peut pas dépasser le plat entier.</div>
+<div class="result" aria-live="polite">
+<div class="caption">Points pour ta portion</div>
+<div class="value" id="answer">10,5 Points</div>
+<div class="formula" id="formula">36 × 350 ÷ 1 200</div>
+</div>
+<button class="reset" id="reset" type="button">Réinitialiser</button>
+</section>
+<p class="note"><strong>À savoir :</strong> ce calcul répartit les Points proportionnellement au poids. Il convient surtout aux plats bien mélangés et homogènes. Pour un plat où les ingrédients sont répartis inégalement, le résultat peut être moins précis.</p>
+<footer>Outil personnel de calcul — indépendant de WeightWatchers.</footer>
+</main>
+<script>
+const fields=['points','total','portion'];
+const fmt=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(n);
+function calculate(){
+ const p=Number(document.getElementById('points').value);
+ const t=Number(document.getElementById('total').value);
+ const w=Number(document.getElementById('portion').value);
+ const valid=fields.every(id=>document.getElementById(id).value.trim()!=='') &&
+   Number.isFinite(p)&&p>=0&&Number.isFinite(t)&&t>0&&Number.isFinite(w)&&w>0&&w<=t;
+ document.getElementById('error').style.display=valid?'none':'block';
+ document.getElementById('answer').textContent=valid?fmt(p*w/t)+' Points':'—';
+ document.getElementById('formula').textContent=valid?`${fmt(p)} × ${fmt(w)} ÷ ${fmt(t)}`:'Entre des valeurs valides';
+}
+fields.forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+document.getElementById('reset').addEventListener('click',()=>{
+ document.getElementById('points').value='';
+ document.getElementById('total').value='';
+ document.getElementById('portion').value='';
+ calculate();
+ document.getElementById('points').focus();
+});
+calculate();
+</script>
+</body>
+</html>
